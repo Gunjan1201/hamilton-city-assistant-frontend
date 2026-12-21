@@ -33,8 +33,21 @@ function safeUrl(value?: string): string | null {
   return null;
 }
 
+function removeSourcesSection(content: string): string {
+  return content
+    .replace(
+      /\n\s*Sources:\s*(?:\n\s*\[S\d+\]\s*)*$/i,
+      "",
+    )
+    .trim();
+}
+
 export default function ChatMessage({ message }: Props) {
   const isUser = message.role === "user";
+
+  const displayContent = isUser
+    ? message.content
+    : removeSourcesSection(message.content);
 
   return (
     <article
@@ -60,8 +73,8 @@ export default function ChatMessage({ message }: Props) {
         </div>
 
         <div className="message-text">
-          {message.content ? (
-            message.content.split(/\n{2,}/).map(
+          {displayContent ? (
+            displayContent.split(/\n{2,}/).map(
               (paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ),
