@@ -1,8 +1,12 @@
+
 import {
   ExternalLink,
   UserRound,
   Landmark,
 } from "lucide-react";
+
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import type {
   ChatMessage as MessageType,
@@ -74,11 +78,30 @@ export default function ChatMessage({ message }: Props) {
 
         <div className="message-text">
           {displayContent ? (
-            displayContent.split(/\n{2,}/).map(
-              (paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ),
-            )
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ href, children }) => {
+                  const url = safeUrl(href);
+
+                  if (!url) {
+                    return <>{children}</>;
+                  }
+
+                  return (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {children}
+                    </a>
+                  );
+                },
+              }}
+            >
+              {displayContent}
+            </ReactMarkdown>
           ) : (
             <span className="typing-indicator">
               <i />
