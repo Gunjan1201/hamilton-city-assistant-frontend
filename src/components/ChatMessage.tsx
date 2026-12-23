@@ -1,8 +1,8 @@
-
 import {
   ExternalLink,
   UserRound,
   Landmark,
+  FileText,
 } from "lucide-react";
 
 import ReactMarkdown from "react-markdown";
@@ -35,6 +35,14 @@ function safeUrl(value?: string): string | null {
   }
 
   return null;
+}
+
+function getDomain(value: string): string {
+  try {
+    return new URL(value).hostname.replace(/^www\./, "");
+  } catch {
+    return "Official source";
+  }
 }
 
 function removeSourcesSection(content: string): string {
@@ -114,46 +122,67 @@ export default function ChatMessage({ message }: Props) {
         {!isUser &&
           message.sources &&
           message.sources.length > 0 && (
-            <div className="sources-section">
+            <section className="sources-section">
               <div className="sources-heading">
-                Official City sources
+                <Landmark size={15} />
+                <span>Official City of Hamilton sources</span>
               </div>
 
-              {message.sources.map((source, index) => {
-                const url = safeUrl(source.url);
+              <div className="sources-list">
+                {message.sources.map((source, index) => {
+                  const url = safeUrl(source.url);
 
-                const title =
-                  source.title ||
-                  source.label ||
-                  `Source ${index + 1}`;
+                  const title =
+                    source.title ||
+                    source.label ||
+                    `Source ${index + 1}`;
 
-                return (
-                  <div
-                    className="source-item"
-                    key={`${title}-${index}`}
-                  >
-                    {url ? (
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>{title}</span>
-                        <ExternalLink size={14} />
-                      </a>
-                    ) : (
-                      <span>{title}</span>
-                    )}
+                  const domain = url
+                    ? getDomain(url)
+                    : "Official City information";
 
-                    {source.category && (
-                      <span className="source-category">
-                        {source.category}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                  return (
+                    <div
+                      className="source-item"
+                      key={`${title}-${index}`}
+                    >
+                      <FileText
+                        className="source-icon"
+                        size={18}
+                      />
+
+                      <div className="source-details">
+                        {url ? (
+                          <a
+                            className="source-link"
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {title}
+                          </a>
+                        ) : (
+                          <span className="source-title">
+                            {title}
+                          </span>
+                        )}
+
+                        <span className="source-domain">
+                          {domain}
+                        </span>
+                      </div>
+
+                      {url && (
+                        <ExternalLink
+                          className="source-external-icon"
+                          size={15}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
           )}
       </div>
     </article>

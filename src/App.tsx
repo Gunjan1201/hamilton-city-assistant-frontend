@@ -605,7 +605,8 @@ export default function App() {
 
           <div className="composer-hint">
             <span>
-              Enter to send · Shift + Enter for a new line
+              
+               send · Shift + Enter for a new line
             </span>
             <span>{input.length}/4000</span>
           </div>
