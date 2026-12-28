@@ -66,43 +66,39 @@ function App() {
         <section className="hero-section">
           <div className="hero-inner">
             <div className="hero-copy">
-              
-
               <h1>
                 I am
                 <br />
                 <span>Gunjan Bhoi.</span>
               </h1>
 
-              
               <div className="hero-description">
                 <p>
-                  I’m transitioning into AI with a focus on turning what I learn into
-                  practical, real-world applications. To me, becoming a good AI engineer
-                  is about more than understanding concepts. It’s about making thoughtful engineering decisions,
-                  understanding the trade-offs behind them, and building applications
-                  that are reliable and secure.
+                  I’m transitioning into AI with a focus on turning what I
+                  learn into practical, real-world applications. To me,
+                  becoming a good AI engineer is about more than understanding
+                  concepts. It’s about making thoughtful engineering decisions,
+                  understanding the trade-offs behind them, and building
+                  applications that are reliable and secure.
                 </p>
 
                 <p>
-                  The Hammer is my first major step in that journey. It gives me an
-                  opportunity to put what I learn into practice, work through real
-                  engineering challenges, and build something meaningful for the
-                  community I live in.
+                  The Hammer is my first major step in that journey. It gives
+                  me an opportunity to put what I learn into practice, work
+                  through real engineering challenges, and build something
+                  meaningful for the community I live in.
                 </p>
               </div>
-
 
               <div className="hero-actions">
                 <a className="button-primary" href="#project">
                   Explore the project <ArrowRight size={17} />
                 </a>
+
                 <a className="button-secondary" href="#about">
                   A little about me
                 </a>
               </div>
-
-            
             </div>
 
             <div className="hero-art">
