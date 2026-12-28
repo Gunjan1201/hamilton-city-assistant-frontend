@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -9,6 +10,8 @@ import {
   ShieldCheck,
   Sparkles,
   Workflow,
+  Menu,
+  X,
 } from "lucide-react";
 
 import "./App.css";
@@ -41,50 +44,145 @@ const focusAreas = [
   },
 ];
 
+const navigation = [
+  { label: "My story", id: "about" },
+  { label: "Objective & vision", id: "objective" },
+  { label: "Engineering decisions", id: "decisions" },
+];
+
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    const sectionElements = document.querySelectorAll("main section[id]");
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0, 0.15, 0.3, 0.5],
+      }
+    );
+
+    sectionElements.forEach((section) =>
+      sectionObserver.observe(section)
+    );
+
+    return () => {
+      revealObserver.disconnect();
+      sectionObserver.disconnect();
+    };
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="The Hammer home">
+        <a
+          className="wordmark"
+          href="#home"
+          aria-label="The Hammer home"
+          onClick={closeMenu}
+        >
           <span className="wordmark-mark">H</span>
           <span>THE HAMMER</span>
         </a>
 
-        <nav className="header-nav" aria-label="Main navigation">
-          <a href="#about">My story</a>
-          <a href="#objective">Objective & vision</a>
-          <a href="#decisions">Engineering decisions</a>
+        <nav
+          className={`header-nav ${menuOpen ? "is-open" : ""}`}
+          aria-label="Main navigation"
+        >
+          {navigation.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={activeSection === item.id ? "active" : ""}
+              onClick={closeMenu}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <a className="header-contact" href="mailto:hello@example.com">
+        <a
+          className="header-contact"
+          href="mailto:hello@example.com"
+        >
           Get in touch <ArrowRight size={15} />
         </a>
+
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </header>
 
       <main>
         {/* HOME: MEET THE HAMMER */}
 
-        <section className="project-section" id="home">
+        <section className="project-section home-section" id="home">
           <div className="section-wrap project-wrap">
-            <div className="project-heading">
-              <div>
-                <h2>Meet The Hammer.</h2>
-                <p className="project-subtitle">
-                  A chatbot assistant built to help people find Hamilton
-                  municipal information through verified City sources.
-                </p>
-              </div>
+            <div className="home-intro reveal">
+              <span className="eyebrow">
+                AN INDEPENDENT AI ENGINEERING PROJECT
+              </span>
 
-              <div className="project-tag">INDEPENDENT AI PROJECT</div>
+              <div className="project-heading">
+                <div>
+                  <h1>Meet The Hammer<span>.</span></h1>
+                  <p className="project-subtitle">
+                    A chatbot assistant built to help people find Hamilton
+                    municipal information through verified City sources.
+                  </p>
+                </div>
+
+                <div className="project-tag">
+                  INDEPENDENT AI PROJECT
+                </div>
+              </div>
             </div>
 
-            <div className="project-overview">
+            <div className="project-overview reveal">
               <div className="project-overview-main">
                 <div className="project-symbol">
                   <MessageCircle size={27} />
                 </div>
 
-                <h3>Find the information. See where it came from.</h3>
+                <h2>Find the information. See where it came from.</h2>
 
                 <p>
                   The City website already contains the information. The
@@ -131,7 +229,7 @@ function App() {
               </div>
             </div>
 
-            <div className="hero-actions">
+            <div className="hero-actions reveal">
               <a className="button-primary" href="#about">
                 My story <ArrowRight size={17} />
               </a>
@@ -140,22 +238,29 @@ function App() {
                 Why I built it
               </a>
             </div>
+
+            <a className="home-scroll-cue" href="#about">
+              <span>SCROLL TO EXPLORE</span>
+              <ArrowDown size={15} />
+            </a>
           </div>
         </section>
 
         {/* 01: A LITTLE ABOUT ME */}
 
-        <section className="hero-section" id="about">
+        <section className="hero-section about-section" id="about">
           <div className="section-wrap">
-            <div className="section-kicker">01 / A LITTLE ABOUT ME</div>
+            <div className="section-kicker reveal">
+              01 / A LITTLE ABOUT ME
+            </div>
 
             <div className="hero-inner">
-              <div className="hero-copy">
-                <h1>
+              <div className="hero-copy reveal">
+                <h2>
                   I am
                   <br />
                   <span>Gunjan Bhoi.</span>
-                </h1>
+                </h2>
 
                 <div className="hero-description">
                   <p>
@@ -174,8 +279,6 @@ function App() {
                     meaningful for the community I live in.
                   </p>
                 </div>
-
-                
               </div>
             </div>
           </div>
@@ -187,17 +290,22 @@ function App() {
 
         {/* 02: OBJECTIVE, VISION AND GOALS */}
 
-        <section className="intro-section section-wrap" id="objective">
-          <div className="section-kicker">02 / OBJECTIVE, VISION & GOALS</div>
+        <section
+          className="intro-section section-wrap"
+          id="objective"
+        >
+          <div className="section-kicker reveal">
+            02 / OBJECTIVE, VISION & GOALS
+          </div>
 
           <div className="intro-grid">
-            <h2>
+            <h2 className="reveal">
               Learning by
               <br />
               <span>building in public.</span>
             </h2>
 
-            <div className="intro-copy">
+            <div className="intro-copy reveal">
               <p>
                 I’m transitioning into AI and wanted to do more than learn
                 concepts in theory. I wanted to understand how the pieces work,
@@ -225,10 +333,15 @@ function App() {
 
         {/* 03: HOW I BUILT IT */}
 
-        <section className="documentation-section section-wrap" id="decisions">
-          <div className="section-kicker">03 / HOW I BUILT IT</div>
+        <section
+          className="documentation-section section-wrap"
+          id="decisions"
+        >
+          <div className="section-kicker reveal">
+            03 / HOW I BUILT IT
+          </div>
 
-          <div className="documentation-heading">
+          <div className="documentation-heading reveal">
             <h2>The code is only part of the work.</h2>
 
             <p>
@@ -240,7 +353,7 @@ function App() {
             </p>
           </div>
 
-          <div className="decision-intro">
+          <div className="decision-intro reveal">
             There is no single formula for building an AI application. Every
             choice involves variables and trade-offs: cost, latency, answer
             accuracy, retrieval quality, complexity, and maintainability.
@@ -253,7 +366,10 @@ function App() {
               const Icon = item.icon;
 
               return (
-                <article className="documentation-card" key={item.number}>
+                <article
+                  className="documentation-card reveal"
+                  key={item.number}
+                >
                   <div className="doc-card-top">
                     <span>{item.number}</span>
                     <Icon size={20} strokeWidth={1.7} />
@@ -272,8 +388,10 @@ function App() {
 
         <section className="closing-section" id="explore">
           <div className="section-wrap closing-inner">
-            <div>
-              <div className="section-kicker">04 / EXPLORE THE PROJECT</div>
+            <div className="closing-copy reveal">
+              <div className="section-kicker">
+                04 / EXPLORE THE PROJECT
+              </div>
 
               <h2>Try The Hammer. Then explore how it was built.</h2>
 
@@ -284,7 +402,7 @@ function App() {
               </p>
             </div>
 
-            <div className="social-links">
+            <div className="social-links reveal">
               <a
                 href="https://github.com/your-username"
                 target="_blank"
