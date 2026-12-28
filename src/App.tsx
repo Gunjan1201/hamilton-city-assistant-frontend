@@ -13,7 +13,6 @@ import {
 
 import "./App.css";
 import ChatWidget from "./components/ChatWidget";
-import homepageImage from "./assets/homepage.jpeg";
 
 const focusAreas = [
   {
@@ -99,14 +98,6 @@ function App() {
                   A little about me
                 </a>
               </div>
-            </div>
-
-            <div className="hero-art">
-              <img
-                src={homepageImage}
-                alt="Autumn waterfall surrounded by colourful trees"
-                className="hero-art-image"
-              />
             </div>
           </div>
 
