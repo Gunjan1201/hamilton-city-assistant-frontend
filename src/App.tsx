@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Code2,
   UserRound,
-  Globe2,
   ShieldCheck,
   Sparkles,
   Workflow,
