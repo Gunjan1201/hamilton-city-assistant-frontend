@@ -5,7 +5,6 @@ import {
   Code2,
   UserRound,
   Globe2,
-  MessageCircle,
   ShieldCheck,
   Sparkles,
   Workflow,
