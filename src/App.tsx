@@ -160,7 +160,7 @@ function App() {
                   <h1>Meet The Hammer<span>.</span></h1>
                   <p className="project-subtitle">
                     An AI chatbot assistant built to help people find Hamilton
-                    municipal information through verified City sources.
+                    city information through verified City sources.
                   </p>
                 </div>
               </div>
@@ -173,9 +173,9 @@ function App() {
                 <h2>Find the information. See where it came from.</h2>
 
                 <p>
-                  The City website already contains the information. The
+                  The City of Hamilton website already contains the information. The
                   Hammer is my attempt to offer another way to reach it:
-                  ask a question in everyday language, get a focused response,
+                  ask a question, get a focused response,
                   and follow links back to the relevant City of Hamilton
                   pages to check the original information.
                 </p>

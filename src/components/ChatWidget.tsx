@@ -190,7 +190,7 @@ export default function ChatWidget() {
           <div className="chat-widget-messages">
             <div className="chat-widget-intro">
               <span>HAMILTON CITY ASSISTANT</span>
-              <p>Ask a question about City services or information.</p>
+              <p>The Hammer is still under development and may occasionally provide inaccurate or incomplete answers. Please verify all information with the official City of Hamilton website.</p>
             </div>
             {messages.map((message) => (
               <ChatMessage key={message.id} message={message} />
