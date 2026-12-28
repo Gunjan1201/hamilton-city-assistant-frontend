@@ -45,14 +45,14 @@ function App() {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Gunjan Bhoi home">
+        <a className="wordmark" href="#home" aria-label="The Hammer home">
           <span className="wordmark-mark">H</span>
           <span>THE HAMMER</span>
         </a>
 
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#about">My story</a>
-          <a href="#project">The Hammer</a>
+          <a href="#objective">Objective & vision</a>
           <a href="#decisions">Engineering decisions</a>
         </nav>
 
@@ -61,91 +61,11 @@ function App() {
         </a>
       </header>
 
-      <main id="home">
-        <section className="hero-section">
-          <div className="hero-inner">
-            <div className="hero-copy">
-              <h1>
-                I am
-                <br />
-                <span>Gunjan Bhoi.</span>
-              </h1>
+      <main>
+        {/* HOME: MEET THE HAMMER */}
 
-              <div className="hero-description">
-                <p>
-                  I’m transitioning into AI with a focus on turning what I
-                  learn into practical, real-world applications. To me,
-                  becoming a good AI engineer is about more than understanding
-                  concepts. It’s about making thoughtful engineering decisions,
-                  understanding the trade-offs behind them, and building
-                  applications that are reliable and secure.
-                </p>
-
-                <p>
-                  The Hammer is my first major step in that journey. It gives
-                  me an opportunity to put what I learn into practice, work
-                  through real engineering challenges, and build something
-                  meaningful for the community I live in.
-                </p>
-              </div>
-
-              <div className="hero-actions">
-                <a className="button-primary" href="#project">
-                  Explore the project <ArrowRight size={17} />
-                </a>
-
-                <a className="button-secondary" href="#about">
-                  A little about me
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <a className="scroll-cue" href="#project">
-            <ArrowDown size={15} /> SCROLL TO EXPLORE
-          </a>
-        </section>
-
-        <section className="intro-section section-wrap" id="about">
-          <div className="section-kicker">01 / A LITTLE ABOUT ME</div>
-
-          <div className="intro-grid">
-            <h2>
-              Learning by
-              <br />
-              <span>building in public.</span>
-            </h2>
-
-            <div className="intro-copy">
-              <p>
-                I’m transitioning into AI and wanted to do more than learn
-                concepts in theory. I wanted to understand how the pieces work,
-                make decisions about how they fit together, and apply what I
-                learned through hands-on building.
-              </p>
-
-              <p>
-                I had noticed that several cities and municipalities around
-                Hamilton had introduced chatbot assistants to help people
-                navigate services and find information more quickly. That
-                made me think about the experience here in Hamilton.
-              </p>
-
-              <p>
-                I live in Hamilton and have used the City of Hamilton website
-                from time to time. It is a rich source of information, with
-                details residents need. My question was simple: could I make
-                it easier to find the right information quickly, while keeping
-                answers grounded in verified City sources?
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="project-section" id="project">
+        <section className="project-section" id="home">
           <div className="section-wrap project-wrap">
-            <div className="section-kicker">02 / THE PROJECT</div>
-
             <div className="project-heading">
               <div>
                 <h2>Meet The Hammer.</h2>
@@ -155,7 +75,7 @@ function App() {
                 </p>
               </div>
 
-              <div className="project-tag">LEARNING PROJECT</div>
+              <div className="project-tag">INDEPENDENT AI PROJECT</div>
             </div>
 
             <div className="project-overview">
@@ -210,8 +130,100 @@ function App() {
                 </div>
               </div>
             </div>
+
+            <div className="hero-actions">
+              <a className="button-primary" href="#about">
+                My story <ArrowRight size={17} />
+              </a>
+
+              <a className="button-secondary" href="#objective">
+                Why I built it
+              </a>
+            </div>
           </div>
         </section>
+
+        {/* 01: A LITTLE ABOUT ME */}
+
+        <section className="hero-section" id="about">
+          <div className="section-wrap">
+            <div className="section-kicker">01 / A LITTLE ABOUT ME</div>
+
+            <div className="hero-inner">
+              <div className="hero-copy">
+                <h1>
+                  I am
+                  <br />
+                  <span>Gunjan Bhoi.</span>
+                </h1>
+
+                <div className="hero-description">
+                  <p>
+                    I’m transitioning into AI with a focus on turning what I
+                    learn into practical, real-world applications. To me,
+                    becoming a good AI engineer is about more than understanding
+                    concepts. It’s about making thoughtful engineering decisions,
+                    understanding the trade-offs behind them, and building
+                    applications that are reliable and secure.
+                  </p>
+
+                  <p>
+                    The Hammer is my first major step in that journey. It gives
+                    me an opportunity to put what I learn into practice, work
+                    through real engineering challenges, and build something
+                    meaningful for the community I live in.
+                  </p>
+                </div>
+
+                
+              </div>
+            </div>
+          </div>
+
+          <a className="scroll-cue" href="#objective">
+            <ArrowDown size={15} /> CONTINUE READING
+          </a>
+        </section>
+
+        {/* 02: OBJECTIVE, VISION AND GOALS */}
+
+        <section className="intro-section section-wrap" id="objective">
+          <div className="section-kicker">02 / OBJECTIVE, VISION & GOALS</div>
+
+          <div className="intro-grid">
+            <h2>
+              Learning by
+              <br />
+              <span>building in public.</span>
+            </h2>
+
+            <div className="intro-copy">
+              <p>
+                I’m transitioning into AI and wanted to do more than learn
+                concepts in theory. I wanted to understand how the pieces work,
+                make decisions about how they fit together, and apply what I
+                learned through hands-on building.
+              </p>
+
+              <p>
+                I had noticed that several cities and municipalities around
+                Hamilton had introduced chatbot assistants to help people
+                navigate services and find information more quickly. That
+                made me think about the experience here in Hamilton.
+              </p>
+
+              <p>
+                I live in Hamilton and have used the City of Hamilton website
+                from time to time. It is a rich source of information, with
+                details residents need. My question was simple: could I make
+                it easier to find the right information quickly, while keeping
+                answers grounded in verified City sources?
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 03: HOW I BUILT IT */}
 
         <section className="documentation-section section-wrap" id="decisions">
           <div className="section-kicker">03 / HOW I BUILT IT</div>
@@ -256,7 +268,9 @@ function App() {
           </div>
         </section>
 
-        <section className="closing-section">
+        {/* 04: EXPLORE THE PROJECT */}
+
+        <section className="closing-section" id="explore">
           <div className="section-wrap closing-inner">
             <div>
               <div className="section-kicker">04 / EXPLORE THE PROJECT</div>
