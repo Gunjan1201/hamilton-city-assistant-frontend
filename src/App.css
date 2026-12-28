@@ -76,8 +76,9 @@ button {
 }
 
 .section-wrap {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1168px, calc(100% - 48px));
   margin-inline: auto;
+  padding-inline: clamp(12px, 2vw, 24px);
 }
 
 ::selection {
@@ -512,94 +513,7 @@ button {
 }
 
 /* =========================================
-   01: About me
-========================================= */
-
-.about-section {
-  position: relative;
-  display: flex;
-  min-height: min(760px, calc(100svh - 82px));
-  flex-direction: column;
-  justify-content: center;
-  padding: 100px 0 40px;
-  background:
-    radial-gradient(
-      ellipse at 80% 45%,
-      rgba(50, 88, 108, 0.16),
-      transparent 48%
-    ),
-    var(--background);
-}
-
-.about-section .section-wrap {
-  width: min(1120px, calc(100% - 64px));
-}
-
-.about-section .hero-inner {
-  width: 100%;
-  margin: 0;
-}
-
-.hero-copy {
-  width: 100%;
-  max-width: 850px;
-  min-width: 0;
-  margin-top: 35px;
-}
-
-.hero-copy h2 {
-  margin: 0 0 30px;
-  color: var(--text);
-  font-family: "Roboto Slab", Georgia, serif;
-  font-size: clamp(52px, 7vw, 86px);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 1.12;
-}
-
-.hero-copy h2 span {
-  color: var(--blue);
-}
-
-.hero-description {
-  display: flex;
-  max-width: 780px;
-  flex-direction: column;
-  gap: 17px;
-}
-
-.hero-description p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.95;
-}
-
-.scroll-cue {
-  display: flex;
-  width: max-content;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 9px;
-  margin: 55px auto 0;
-  color: #8a969d;
-  text-decoration: none;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  transition: color 0.2s ease;
-}
-
-.scroll-cue:hover {
-  color: var(--blue);
-}
-
-.scroll-cue svg {
-  animation: gentle-bounce 2s ease-in-out infinite;
-}
-
-/* =========================================
-   02: Objective, vision and goals
+   01: Objective, vision and goals
 ========================================= */
 
 .intro-section {
@@ -643,7 +557,7 @@ button {
 }
 
 /* =========================================
-   03: Engineering decisions
+   02: Engineering decisions
 ========================================= */
 
 .documentation-section {
@@ -774,7 +688,7 @@ button {
 }
 
 /* =========================================
-   04: Explore the project
+   03: Explore the project
 ========================================= */
 
 .closing-section {
@@ -1096,9 +1010,9 @@ button {
     display: inline-flex;
   }
 
-  .section-wrap,
-  .about-section .section-wrap {
-    width: min(calc(100% - 40px), 560px);
+  .section-wrap {
+    width: min(calc(100% - 32px), 560px);
+    padding-inline: 12px;
   }
 
   .home-section {
@@ -1136,27 +1050,6 @@ button {
     margin-top: clamp(14px, 3vh, 24px);
   }
 
-  .about-section {
-    min-height: auto;
-    padding: 85px 0 30px;
-  }
-
-  .hero-copy {
-    margin-top: 28px;
-  }
-
-  .hero-copy h2 {
-    font-size: clamp(48px, 11vw, 66px);
-  }
-
-  .hero-description p {
-    font-size: 13px;
-    line-height: 1.85;
-  }
-
-  .scroll-cue {
-    margin-top: 45px;
-  }
 
   .intro-section,
   .documentation-section {
@@ -1246,9 +1139,9 @@ button {
     height: 38px;
   }
 
-  .section-wrap,
-  .about-section .section-wrap {
-    width: calc(100% - 32px);
+  .section-wrap {
+    width: calc(100% - 24px);
+    padding-inline: 12px;
   }
 
   .project-heading h1 {
@@ -1263,9 +1156,6 @@ button {
     font-size: 22px;
   }
 
-  .hero-copy h2 {
-    font-size: 46px;
-  }
 
   .site-footer {
     width: calc(100% - 32px);

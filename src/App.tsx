@@ -43,7 +43,6 @@ const focusAreas = [
 ];
 
 const navigation = [
-  { label: "My story", id: "about" },
   { label: "Objective & vision", id: "objective" },
   { label: "Engineering decisions", id: "decisions" },
 ];
@@ -157,9 +156,9 @@ function App() {
             <div className="home-intro reveal">
               <div className="project-heading">
                 <div>
-                  <h1>Meet The Hammer<span>.</span></h1>
+                  <h1>Meet <span>The Hammer.</span></h1>
                   <p className="project-subtitle">
-                    An AI chatbot assistant built to help people find Hamilton
+                    An AI assistant built to help people find Hamilton
                     city information through verified City sources.
                   </p>
                 </div>
@@ -170,7 +169,7 @@ function App() {
               <div className="project-overview-main">
                 
 
-                <h2>Find the information. See where it came from.</h2>
+                <h2>Ask about Hamilton. Find relevant information.</h2>
 
                 <p>
                   The City of Hamilton website already contains the information. The
@@ -197,90 +196,48 @@ function App() {
               <div className="project-facts">
                 <div>
                   <span>PROJECT TYPE</span>
-                  <strong>AI engineering / RAG</strong>
+                  <strong>Advanced RAG</strong>
                 </div>
 
                 <div>
-                  <span>INFORMATION SCOPE</span>
-                  <strong>Approved Hamilton.ca pages</strong>
+                  <span>KNOWLEDGE BASE</span>
+                  <strong>1,531+ City sources</strong>
                 </div>
 
                 <div>
-                  <span>PRIMARY FOCUS</span>
-                  <strong>Grounded answers with sources</strong>
+                  <span>RETRIEVAL PIPELINE</span>
+                  <strong>Query preprocessing · Hybrid search · Cross-encoder reranking</strong>
                 </div>
 
                 <div>
-                  <span>APPROACH</span>
-                  <strong>Build, measure, improve</strong>
+                  <span>CORE PRINCIPLE</span>
+                  <strong>Grounded answers with source</strong>
                 </div>
               </div>
             </div>
 
-            <a className="home-scroll-cue reveal" href="#about">
+            <a className="home-scroll-cue reveal" href="#objective">
               <span>SCROLL TO EXPLORE</span>
               <ArrowDown size={15} />
             </a>
           </div>
         </section>
 
-        {/* 01: A LITTLE ABOUT ME */}
-
-        <section className="hero-section about-section" id="about">
-          <div className="section-wrap">
-            <div className="section-kicker reveal">
-              01 / A LITTLE ABOUT ME
-            </div>
-
-            <div className="hero-inner">
-              <div className="hero-copy reveal">
-                <h2>
-                  I am
-                  <br />
-                  <span>Gunjan Bhoi.</span>
-                </h2>
-
-                <div className="hero-description">
-                  <p>
-                    I’m transitioning into AI with a focus on turning what I
-                    learn into practical, real-world applications. To me,
-                    becoming a good AI engineer is about more than understanding
-                    concepts. It’s about making thoughtful engineering decisions,
-                    understanding the trade-offs behind them, and building
-                    applications that are reliable and secure.
-                  </p>
-
-                  <p>
-                    The Hammer is my first major step in that journey. It gives
-                    me an opportunity to put what I learn into practice, work
-                    through real engineering challenges, and build something
-                    meaningful for the community I live in.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <a className="scroll-cue" href="#objective">
-            <ArrowDown size={15} /> CONTINUE READING
-          </a>
-        </section>
-
-        {/* 02: OBJECTIVE, VISION AND GOALS */}
+        {/* 01: OBJECTIVE, VISION AND GOALS */}
 
         <section
           className="intro-section section-wrap"
           id="objective"
         >
           <div className="section-kicker reveal">
-            02 / OBJECTIVE, VISION & GOALS
+            01 / PROJECT OVERVIEW
           </div>
 
           <div className="intro-grid">
             <h2 className="reveal">
-              Learning by
+              Why I built
               <br />
-              <span>building in public.</span>
+              <span>The Hammer.</span>
             </h2>
 
             <div className="intro-copy reveal">
@@ -309,18 +266,20 @@ function App() {
           </div>
         </section>
 
-        {/* 03: HOW I BUILT IT */}
+        {/* 02: HOW I BUILT IT */}
 
         <section
           className="documentation-section section-wrap"
           id="decisions"
         >
           <div className="section-kicker reveal">
-            03 / HOW I BUILT IT
+            02 / HOW I BUILT IT
           </div>
 
           <div className="documentation-heading reveal">
-            <h2>The code is only part of the work.</h2>
+            <h2>
+              The engineering behind <span style={{ color: "var(--blue)" }}>The Hammer.</span>
+            </h2>
 
             <p>
               I built The Hammer with help from AI tools including ChatGPT,
@@ -362,13 +321,13 @@ function App() {
           </div>
         </section>
 
-        {/* 04: EXPLORE THE PROJECT */}
+        {/* 03: EXPLORE THE PROJECT */}
 
         <section className="closing-section" id="explore">
           <div className="section-wrap closing-inner">
             <div className="closing-copy reveal">
               <div className="section-kicker">
-                04 / EXPLORE THE PROJECT
+                03 / EXPLORE THE PROJECT
               </div>
 
               <h2>Try The Hammer. Then explore how it was built.</h2>
@@ -382,7 +341,7 @@ function App() {
 
             <div className="social-links reveal">
               <a
-                href="https://github.com/your-username"
+                href="https://github.com/Gunjan1201"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -390,13 +349,14 @@ function App() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/your-profile/"
+                href="https://www.linkedin.com/in/bhoigunjan/"
                 target="_blank"
                 rel="noreferrer"
               >
                 <UserRound size={18} /> LinkedIn <ArrowRight size={15} />
               </a>
 
+              {/*
               <a
                 href="https://your-portfolio.example.com"
                 target="_blank"
@@ -404,6 +364,8 @@ function App() {
               >
                 <Globe2 size={18} /> Portfolio <ArrowRight size={15} />
               </a>
+              */}
+
             </div>
           </div>
         </section>
@@ -411,11 +373,11 @@ function App() {
 
       <footer className="site-footer">
         <a className="wordmark footer-wordmark" href="#home">
-          <span className="wordmark-mark">GB</span>
+          <span className="wordmark-mark">H</span>
           <span>THE HAMMER</span>
         </a>
 
-        <span>An independent AI engineering project by Gunjan Bhoi.</span>
+        <span>An independent project by Gunjan Bhoi.</span>
 
         <a href="#home">Back to top ↑</a>
       </footer>
