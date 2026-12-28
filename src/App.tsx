@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
@@ -157,30 +156,20 @@ function App() {
         <section className="project-section home-section" id="home">
           <div className="section-wrap project-wrap">
             <div className="home-intro reveal">
-              <span className="eyebrow">
-                AN INDEPENDENT AI ENGINEERING PROJECT
-              </span>
-
               <div className="project-heading">
                 <div>
                   <h1>Meet The Hammer<span>.</span></h1>
                   <p className="project-subtitle">
-                    A chatbot assistant built to help people find Hamilton
+                    An AI chatbot assistant built to help people find Hamilton
                     municipal information through verified City sources.
                   </p>
-                </div>
-
-                <div className="project-tag">
-                  INDEPENDENT AI PROJECT
                 </div>
               </div>
             </div>
 
             <div className="project-overview reveal">
               <div className="project-overview-main">
-                <div className="project-symbol">
-                  <MessageCircle size={27} />
-                </div>
+                
 
                 <h2>Find the information. See where it came from.</h2>
 
@@ -229,17 +218,7 @@ function App() {
               </div>
             </div>
 
-            <div className="hero-actions reveal">
-              <a className="button-primary" href="#about">
-                My story <ArrowRight size={17} />
-              </a>
-
-              <a className="button-secondary" href="#objective">
-                Why I built it
-              </a>
-            </div>
-
-            <a className="home-scroll-cue" href="#about">
+            <a className="home-scroll-cue reveal" href="#about">
               <span>SCROLL TO EXPLORE</span>
               <ArrowDown size={15} />
             </a>
