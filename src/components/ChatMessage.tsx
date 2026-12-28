@@ -1,7 +1,7 @@
+
 import {
   ExternalLink,
   UserRound,
-  Landmark,
   FileText,
 } from "lucide-react";
 
@@ -75,7 +75,7 @@ export default function ChatMessage({ message }: Props) {
         {isUser ? (
           <UserRound size={18} />
         ) : (
-          <Landmark size={18} />
+          <div className="chat-widget-mark">H</div>
         )}
       </div>
 
@@ -124,7 +124,7 @@ export default function ChatMessage({ message }: Props) {
           message.sources.length > 0 && (
             <section className="sources-section">
               <div className="sources-heading">
-                <Landmark size={15} />
+                <div className="chat-widget-mark sources-mark">H</div>
                 <span>Official City of Hamilton sources</span>
               </div>
 
