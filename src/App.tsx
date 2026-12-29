@@ -131,7 +131,7 @@ function App() {
 
         <a
           className="header-contact"
-          href="mailto:hello@example.com"
+          href="mailto:gunjanbhoi.12@gmail.com"
         >
           Get in touch <ArrowRight size={15} />
         </a>
