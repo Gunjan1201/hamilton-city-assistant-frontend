@@ -240,7 +240,7 @@ export default function ChatWidget() {
           <div className="chat-widget-composer-wrap">
             {online === false && (
               <div className="chat-widget-offline">
-                <WifiOff size={14} /> The assistant API is currently unreachable.
+                <WifiOff size={14} /> The assistant API is currently unreachable. Please Wait 30 seconds and refresh.
               </div>
             )}
 
